@@ -1,0 +1,9 @@
+name: daily
+on:
+  schedule: [{cron: '0 0 * * *'}]
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -s "http://export.arxiv.org/api/query?search_query=all:%22self-evolving+agent%22&max_results=5" > papers.xml && echo ok
